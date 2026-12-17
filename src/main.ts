@@ -131,7 +131,9 @@ async function run() {
         ...context.repo,
         issue_number: issueNumber,
       })) {
-        comment = comments.find((comment) => comment?.body?.includes(commentTagPattern));
+        comment = comments.find((comment: ListCommentsResponseDataType[0]) =>
+          comment?.body?.includes(commentTagPattern),
+        );
         if (comment) break;
       }
 
